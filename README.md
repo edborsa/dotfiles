@@ -60,7 +60,6 @@ chezmoi edit ~/.zshrc # edit a managed file's source
 | `dot_config/git/` | `~/.config/git/` | git config with delta, and a global ignore file |
 | `dot_config/rex/init.lua` | `~/.config/rex/init.lua` | Rex terminal multiplexer (replaces tmux); prefix `ctrl+s` |
 | `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | global runtimes; projects pin their own in `.tool-versions` |
-| `dot_config/cspell/cspell.json` | `~/.config/cspell/cspell.json` | |
 | `dot_config/symlink_nvim.tmpl` | `~/.config/nvim` → `nvim/` | |
 | `symlink_dot_cspell.json.tmpl` | `~/.cspell.json` → `cspell/cspell.json` | cspell's word list for every file under `~` (Neovim lints Markdown and Elixir with it); new words show up in `git status` here |
 | `dot_config/opencode/skills/symlink_elixir.tmpl` | link to the Minnasoft agents repo's Elixir skill | |

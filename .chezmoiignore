@@ -2,3 +2,5 @@ Brewfile
 README.md
 nvim
 nvim/**
+cspell
+cspell/**

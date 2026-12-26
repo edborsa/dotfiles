@@ -1,3 +1,6 @@
+-- The vault lives in the Johnny Decimal tree; the plugin only loads on machines that have it.
+local vault = vim.fn.expand('~/Documents/00-09_System/04_Notes')
+
 local M = {
   'epwalsh/obsidian.nvim',
   version = '*', -- recommended, use latest release instead of latest commit
@@ -9,11 +12,13 @@ local M = {
     'ObsidianTomorrow',
     'ObsidianDailies',
     'ObsidianNew',
+    'ObsidianNewFromTemplate',
+    'ObsidianTemplate',
     'ObsidianQuickSwitch',
     'ObsidianSearch',
   },
   cond = function()
-    return vim.uv.fs_stat(vim.fn.expand('~/Documents/00-09_System/04_Notes')) ~= nil
+    return vim.uv.fs_stat(vault) ~= nil
   end,
   -- Replace the above line with this if you only want to load obsidian.nvim for markdown files in your vault:
   -- event = {
@@ -33,7 +38,7 @@ local M = {
     workspaces = {
       {
         name = 'Notes',
-        path = vim.fn.expand('~/Documents/00-09_System/04_Notes'),
+        path = vault,
       },
     },
     completion = {
@@ -41,6 +46,10 @@ local M = {
       min_chars = 2,
     },
     notes_subdir = '0_Inbox',
+    -- Daily notes (:ObsidianToday) go to the inbox too, next to the existing ones.
+    daily_notes = {
+      folder = '0_Inbox',
+    },
     new_notes_location = 'notes_subdir',
     wiki_link_func = function(opts)
       if opts.id == nil then
@@ -67,31 +76,66 @@ local M = {
     end,
 
     note_id_func = function(title)
-      -- Create note IDs in a Zettelkasten format with a timestamp and a suffix.
-      -- In this case a note with the title 'My new note' will be given an ID that looks
-      -- like '1657296016-my-new-note', and therefore the file name '1657296016-my-new-note.md'
+      -- Zettelkasten IDs like the rest of the vault: '202611291430-my-new-note'.
+      -- Without a title, 4 random uppercase letters take the place of the slug.
       local suffix = ''
       if title ~= nil then
-        -- If title is given, transform it into valid file name.
         suffix = title:gsub(' ', '-'):gsub('[^A-Za-z0-9-]', ''):lower()
       else
-        -- If title is nil, just add 4 random uppercase letters to the suffix.
         for _ = 1, 4 do
           suffix = suffix .. string.char(math.random(65, 90))
         end
       end
-      return tostring(os.time()) .. '-' .. suffix
+      return os.date('%Y%m%d%H%M') .. '-' .. suffix
     end,
+
+    callbacks = {
+      -- obsidian.nvim 3.9 has no default template, so new notes get Templates/note.md here.
+      -- The hooks act only when a note's file doesn't exist yet, and never on daily notes (ID = date).
+      post_setup = function(client)
+        local function is_new(note)
+          return note.path ~= nil and not note:exists() and not tostring(note.id):match('^%d%d%d%d%-%d%d%-%d%d$')
+        end
+
+        -- Writes to disk: picking "[[…]] (create)" from completion, :ObsidianLinkNew, :ObsidianExtractNote.
+        local write_note = client.write_note
+        client.write_note = function(self, note, opts)
+          opts = opts or {}
+          if opts.template == nil and is_new(note) then
+            opts.template = 'note'
+          end
+          return write_note(self, note, opts)
+        end
+
+        -- Empty buffers for notes not on disk yet: following a [[link]] to a missing note, :ObsidianNew.
+        -- Write the note from the template, then load it into the buffer.
+        local write_note_to_buffer = client.write_note_to_buffer
+        client.write_note_to_buffer = function(self, note, opts)
+          opts = opts or {}
+          local bufnr = opts.bufnr or 0
+          if opts.template == nil and is_new(note) and require('obsidian.util').buffer_is_empty(bufnr) then
+            note = self:write_note(note, { template = 'note' })
+            vim.api.nvim_buf_call(bufnr, function()
+              vim.cmd('silent edit!')
+            end)
+            return note
+          end
+          return write_note_to_buffer(self, note, opts)
+        end
+      end,
+    },
 
     templates = {
       subdir = 'Templates',
-      date_format = '%Y-%m-%d-%a',
+      date_format = '%Y-%m-%d',
       time_format = '%H:%M',
       tags = '',
     },
   },
 }
 
+-- New note in 0_Inbox (asks for a title); the template comes from the post_setup callback above.
+vim.keymap.set('n', '<leader>obn', '<cmd>ObsidianNew<CR>', { desc = 'Obsidian New Note' })
 vim.keymap.set('n', '<leader>obfl', '<cmd>ObsidianFollowLink<CR>', { desc = 'Obsidian Follow Link' })
 
 return M

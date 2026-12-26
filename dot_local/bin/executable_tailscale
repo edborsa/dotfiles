@@ -1,0 +1,4 @@
+#!/bin/sh
+# The Tailscale app (cask tailscale-app) keeps its CLI inside the bundle; expose it as `tailscale`
+# for the shell and for apps like T3 Code that look it up on PATH.
+exec /Applications/Tailscale.app/Contents/MacOS/Tailscale "$@"

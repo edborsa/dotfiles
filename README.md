@@ -83,10 +83,11 @@ Everything I file by hand, code included, lives in a [Johnny.Decimal](https://jo
 │   ├── 03_Scratch/      # throwaway code
 │   └── 04_Notes/        # Obsidian vault, synced with Syncthing (its own git repo, edborsa/Notes)
 ├── 10-19_Work/
-│   └── 11_<Company>/
-│       ├── 11.01_<Topic>/   # documents get IDs
-│       └── <repo>/          # git repos keep their own name (Docker Compose names volumes after it)
-├── 20-29_Personal/      # 21_Finance, 22_Health, 23_Home, …
+│   ├── 11_<Company>/
+│   │   ├── 11.01_<Topic>/   # documents get IDs
+│   │   └── <repo>/          # git repos keep their own name (Docker Compose names volumes after it)
+│   └── 12_Tools/        # local infrastructure for work, not tied to one project (RustFS, Grafana stack)
+├── 20-29_Personal/      # 21_Finance, 22_Health, 23_Home, 24_Projects (my own and cloned code projects), …
 └── 30-39_Learning/      # 31_Books, 32_Courses, 33_Reference, …
 ```
 

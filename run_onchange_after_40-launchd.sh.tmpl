@@ -5,6 +5,7 @@
 # vorssaint hash:  {{ include "Library/LaunchAgents/com.edborsa.vorssaint.plist" | sha256sum }}
 # tailscale hash:  {{ include "Library/LaunchAgents/com.edborsa.tailscale.plist" | sha256sum }}
 # rex hash:        {{ include "Library/LaunchAgents/com.edborsa.rex.plist.tmpl" | sha256sum }}
+# wsports hash:   {{ include "Library/LaunchAgents/com.edborsa.windowserver-ports.plist.tmpl" | sha256sum }}
 set -eu
 for plist in "$HOME"/Library/LaunchAgents/com.edborsa.*.plist; do
   launchctl bootout "gui/$(id -u)" "$plist" 2>/dev/null || true

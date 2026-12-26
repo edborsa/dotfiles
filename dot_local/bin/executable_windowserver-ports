@@ -1,0 +1,23 @@
+#!/bin/zsh
+# Watches WindowServer's mach port count. A leak (~305k ports) got WindowServer killed on
+# 2026-12-25, which logs you out on the spot. The launchd agent runs this every 30 minutes.
+# Each run appends a line to the log, so you can see when the count starts climbing:
+#   tail ~/Library/Logs/windowserver-ports.log
+warn=50000     # notify: something is leaking, start hunting for the app
+urgent=150000  # notify: save your work, a forced logout may be close
+log=~/Library/Logs/windowserver-ports.log
+
+pid=$(pgrep -x WindowServer) || exit 0
+ports=$(top -l 1 -pid "$pid" -stats ports | tail -1 | tr -dc '0-9')
+[[ -n $ports ]] || exit 0
+# The five processes holding the most ports, for context when it starts climbing.
+top_holders=$(top -l 1 -o ports -n 6 -stats command,ports | tail -6 | grep -v WindowServer | awk '{print $1"="$NF}' | head -5 | paste -sd' ' -)
+print "$(date '+%Y-%m-%d %H:%M') pid=$pid ports=$ports | $top_holders" >> "$log"
+
+if (( ports >= urgent )); then
+  osascript -e "display notification \"WindowServer has $ports mach ports. Save your work: macOS logs you out near 300k.\" with title \"WindowServer leak\" sound name \"Basso\""
+elif (( ports >= warn )); then
+  osascript -e "display notification \"WindowServer has $ports mach ports and is leaking. See ~/Library/Logs/windowserver-ports.log\" with title \"WindowServer leak\""
+fi
+[[ -t 1 ]] && tail -1 "$log"
+exit 0

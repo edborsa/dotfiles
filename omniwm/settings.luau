@@ -1,5 +1,5 @@
 --!strict
--- OmniWM settings (https://omniwm.app). Ported from dot_config/aerospace/aerospace.toml.
+-- OmniWM settings (https://omniwm.app). Ported from the old AeroSpace config.
 -- ~/.config/omniwm is a symlink to this folder, so edits from the Settings window land here too.
 -- Anything not set here keeps OmniWM's default (default shortcuts, the built-in min-size app rules, ...).
 -- Shortcuts and app rules live in init.luau. Reference: https://omniwm.app/config/settings-reference/

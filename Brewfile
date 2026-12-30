@@ -90,7 +90,7 @@ cask "handy"
 cask "keepassxc"
 cask "obs"
 cask "obsidian"
-cask "omniwm" # trial replacement for AeroSpace; config in omniwm/
+cask "omniwm" # tiling window manager; config in omniwm/
 cask "raycast"
 cask "slack"
 cask "t3-code"
@@ -101,8 +101,7 @@ cask "vlc"
 cask "vorssaint"
 cask "whatsapp"
 cask "zoom"
-cask "nikitabobko/tap/aerospace"
-# Third-party taps: on a new machine run `brew trust --tap nikitabobko/tap` and `brew trust --tap xoshbin/asyar` before `chezmoi apply`.
+# Third-party taps: on a new machine run `brew trust --tap xoshbin/asyar` before `chezmoi apply`.
 tap "xoshbin/asyar"
 cask "xoshbin/asyar/asyar"
 

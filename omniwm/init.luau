@@ -1,4 +1,4 @@
--- OmniWM shortcuts and app rules, ported from dot_config/aerospace/aerospace.toml.
+-- OmniWM shortcuts and app rules, ported from the old AeroSpace config.
 -- Reference: https://omniwm.app/config/init-luau/
 --
 -- These add to (and, where a chord overlaps, take over) OmniWM's default shortcuts, which stay on:

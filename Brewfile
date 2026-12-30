@@ -90,6 +90,7 @@ cask "handy"
 cask "keepassxc"
 cask "obs"
 cask "obsidian"
+cask "omniwm" # trial replacement for AeroSpace; config in omniwm/
 cask "raycast"
 cask "slack"
 cask "t3-code"

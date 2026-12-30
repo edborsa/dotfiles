@@ -36,6 +36,7 @@ These steps are manual, because they involve secrets or a login:
 - **GKE:** `gcloud auth login`, then `gcloud components install gke-gcloud-auth-plugin`.
 - **Neovim:** the first launch installs plugins (lazy.nvim, pinned by `nvim/lazy-lock.json`) and elixir-ls (Mason).
 - **Projects pinning an old Python** (for example 3.11.6): mise rejects builds older than GitHub's attestations, so install those once with `MISE_PYTHON_GITHUB_ATTESTATIONS=false mise install python`. The checksum is still verified.
+- **OmniWM:** grant Accessibility and Input Monitoring on first launch, quit AeroSpace (OmniWM won't manage windows while it runs), and turn off Vorssaint's Window Layout shortcuts.
 - **Apps without a Homebrew package:** Tidewave, installed from its GitHub releases.
 
 ## Day to day
@@ -61,6 +62,7 @@ chezmoi edit ~/.zshrc # edit a managed file's source
 | `dot_config/rex/init.lua` | `~/.config/rex/init.lua` | Rex terminal multiplexer (replaces tmux); prefix `ctrl+s` |
 | `dot_config/mise/config.toml` | `~/.config/mise/config.toml` | global runtimes; projects pin their own in `.tool-versions` |
 | `dot_config/symlink_nvim.tmpl` | `~/.config/nvim` → `nvim/` | |
+| `dot_config/symlink_omniwm.tmpl` | `~/.config/omniwm` → `omniwm/` | OmniWM tiling window manager, on trial to replace AeroSpace (`dot_config/aerospace/`). Run only one of the two. Changes made in OmniWM's Settings window show up in `git status` here |
 | `symlink_dot_cspell.json.tmpl` | `~/.cspell.json` → `cspell/cspell.json` | cspell's word list for every file under `~` (Neovim lints Markdown and Elixir with it); new words show up in `git status` here |
 | `dot_config/opencode/skills/symlink_elixir.tmpl` | link to the Minnasoft agents repo's Elixir skill | |
 | `dot_docker/modify_config.json` | `~/.docker/config.json` | adds Homebrew's CLI plugin folder (compose, buildx) and keeps everything else |

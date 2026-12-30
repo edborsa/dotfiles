@@ -1,0 +1,8 @@
+# Written by OmniWM itself; not config
+.backups/
+.install-*
+omniwm-config.d.luau
+# OmniWM's built-in bar style and editor files, installed and updated by the app
+shell/default/
+shell/omniwm.d.luau
+shell/.luaurc
